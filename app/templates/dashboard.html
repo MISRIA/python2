@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Files</h2>
+<form action="/upload" method="post" enctype="multipart/form-data" class="card">
+  <input type="file" name="file" required />
+  <button class="btn" type="submit">Upload</button>
+  <p class="hint">Files are encrypted client-independently using convergent encryption (server stores only encrypted data).</p>
+  <p class="hint">Downloads return encrypted data .enc; decrypt via CLI sample client.</p>
+  </form>
+
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>Size</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    {% for uf in files %}
+    <tr>
+      <td>{{ uf.filename }}</td>
+      <td>{{ uf.blob.size_bytes }} B</td>
+      <td>
+        <a class="btn" href="/download/{{ uf.id }}">Download .enc</a>
+        <form style="display:inline" method="post" action="/share/{{ uf.id }}">
+          <input name="share_password" placeholder="share password (optional)" />
+          <input name="hours" type="number" min="1" value="24" style="width:70px" />
+          <button class="btn" type="submit">Create Share</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+  </table>
+{% endblock %}
+
+

@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create account</h2>
+<form method="post" class="card form">
+  <label>Email <input name="email" type="email" required /></label>
+  <label>Password <input name="password" type="password" required /></label>
+  <button class="btn" type="submit">Register</button>
+  <p class="hint">Passwords are hashed with PBKDF2 on the server.</p>
+</form>
+{% endblock %}
+
+

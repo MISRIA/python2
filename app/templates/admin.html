@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<div class="card">
+  <h3>Users</h3>
+  <table class="table">
+    <thead><tr><th>Email</th><th>Role</th><th>Actions</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.email }}</td>
+        <td>{{ u.role }}</td>
+        <td>
+          <form method="post" action="/admin/user/role/{{ u.id }}" style="display:inline">
+            <select name="role">
+              <option value="user" {% if u.role=='user' %}selected{% endif %}>user</option>
+              <option value="admin" {% if u.role=='admin' %}selected{% endif %}>admin</option>
+            </select>
+            <button class="btn" type="submit">Update</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>Share Links</h3>
+  <table class="table">
+    <thead><tr><th>Token</th><th>Owner</th><th>Expires</th><th></th></tr></thead>
+    <tbody>
+      {% for s in shares %}
+      <tr>
+        <td>{{ s.token[:12] }}...</td>
+        <td>{{ s.owner_id }}</td>
+        <td>{{ s.expires_at }}</td>
+        <td>
+          <form method="post" action="/admin/share/delete/{{ s.id }}">
+            <button class="btn" type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h3>User Files</h3>
+  <table class="table">
+    <thead><tr><th>User</th><th>Name</th><th>Size</th><th></th></tr></thead>
+    <tbody>
+      {% for f in files %}
+      <tr>
+        <td>{{ f.user_id }}</td>
+        <td>{{ f.filename }}</td>
+        <td>{{ f.blob.size_bytes }} B</td>
+        <td>
+          <form method="post" action="/admin/userfile/delete/{{ f.id }}">
+            <button class="btn" type="submit">Remove Ref</button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
+
+

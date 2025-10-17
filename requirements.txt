@@ -1,0 +1,15 @@
+Flask
+Werkzeug
+itsdangerous
+Jinja2
+SQLAlchemy
+Flask-Login
+Flask-WTF
+WTForms
+email-validator
+python-dotenv
+cryptography
+boto3
+watchdog
+requests
+

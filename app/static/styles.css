@@ -1,0 +1,18 @@
+:root { --bg:#0f172a; --card:#111827; --text:#e5e7eb; --muted:#9ca3af; --accent:#22c55e; --red:#ef4444; }
+*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+.container{max-width:960px;margin:0 auto;padding:24px}
+.topbar{background:#0b1220;border-bottom:1px solid #1f2937}
+.topbar .brand{color:var(--text);text-decoration:none;font-weight:700}
+.topbar nav a{color:var(--text);opacity:.8;margin-left:16px;text-decoration:none}
+.hero{padding:64px 0;text-align:center}
+.btn{background:var(--accent);border:none;color:#052e16;padding:10px 14px;border-radius:8px;text-decoration:none;cursor:pointer;font-weight:700}
+.card{background:var(--card);padding:16px;border-radius:12px;border:1px solid #1f2937;margin:12px 0}
+.table{width:100%;border-collapse:separate;border-spacing:0 8px}
+.table td,.table th{padding:10px 12px;background:var(--card);border-bottom:1px solid #1f2937}
+.form label{display:block;margin:8px 0}
+.flash{list-style:none;padding:0}
+.flash li{padding:8px 10px;border-radius:8px;margin:6px 0}
+.flash .error{background:#33151a;color:#fecaca}
+.flash .success{background:#102a1a;color:#bbf7d0}
+.hint{color:var(--muted);font-size:.9em}
+
